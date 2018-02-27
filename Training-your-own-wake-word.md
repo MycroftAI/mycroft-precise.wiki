@@ -24,7 +24,7 @@ Here's a summary of all the executables:
  - `precise-train-incremental` - Train a model to inhibit activation by
                                  marking false activations and retraining
 
-For more info on an individual script, you can run `<script-name> -h`.
+For more info on each individual script, you can run `<script-name> -h`.
 
 ### Overview
 
