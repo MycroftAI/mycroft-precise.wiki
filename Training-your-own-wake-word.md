@@ -2,11 +2,15 @@
 # How to train your own wake word
 
 Precise comes with a few executables used to train and test models.
-To gain access to these executables in the current terminal session,
+First, run through the `Source Install` procedure on [the readme][readme].
+Once installed, to gain access to these executables in the current terminal session,
 run the command:
+
 ```bash
 source .venv/bin/activate
 ```
+
+[readme]:https://github.com/MycroftAI/mycroft-precise#mycroft-precise
 
 Here's a summary of all the executables:
 
