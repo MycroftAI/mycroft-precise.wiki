@@ -157,7 +157,7 @@ While the first method works to a certain degree, you will still notice a large 
 of false activations during just everyday noise. To reduce the number of times the model
 activates when it shouldn't, we need a bunch of long audio files that don't have the
 wake word in it. You can use pretty much any set of sounds, but a diversified set
-of audio is better. A goot place to start is the [Public Domain Sounds Backup][pdsb].
+of audio is better. A good place to start is the [Public Domain Sounds Backup][pdsb].
 You can download it with:
 
 [pdsb]:http://pdsounds.tuxfamily.org/
