@@ -15,7 +15,7 @@ source .venv/bin/activate
 Here's a summary of all the executables:
 
  - `precise-collect` - Record audio samples for use with Precise
- - `precise-convert` - Convert keyword model from Keras to TensorFlow
+ - `precise-convert` - Convert wake-word model from Keras to TensorFlow
  - `precise-eval` - Evaluate a list of models on a dataset
  - `precise-record` - Run a model on microphone audio input
  - `precise-stream` - Run a model on raw audio data
@@ -59,12 +59,12 @@ Saved as hey-computer.00.wav
 Press space to record (esc to exit)...
 ```
 
-Now, place most of these files under `hey-computer/keyword/` and the rest
-under `hey-computer/test/keyword`:
+Now, place most of these files under `hey-computer/wake-word/` and the rest
+under `hey-computer/test/wake-word`:
 
 ```shell
 hey-computer/
-├── keyword/
+├── wake-word/
 │   ├── hey-computer.00.wav
 │   ├── hey-computer.01.wav
 │   ├── hey-computer.02.wav
@@ -74,14 +74,14 @@ hey-computer/
 │   ├── hey-computer.06.wav
 │   ├── hey-computer.07.wav
 │   └── hey-computer.08.wav
-├── not-keyword/
+├── not-wake-word/
 └── test/
-    ├── keyword/
+    ├── wake-word/
     │   ├── hey-computer.09.wav
     │   ├── hey-computer.10.wav
     │   ├── hey-computer.11.wav
     │   └── hey-computer.12.wav
-    └── not-keyword/
+    └── not-wake-word/
 ```
 
 This tells Precise to train on the first 8 samples
