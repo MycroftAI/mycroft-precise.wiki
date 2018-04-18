@@ -104,7 +104,7 @@ Epoch 60/60
 
 ### Demoing the Model
 
-Now, we can run this model against live microphone input with:
+Now, we can run this model against live microphone input using `precise-record`. It will listen to the microphone and keep outputting either `.` if it does not hear the wake word or `!` if it does hear it.
 
 ```bash
 $ precise-record hey-computer.net
