@@ -133,7 +133,7 @@ filled with everyday noise.
 To record your own false activations, launch `precise-record` in save mode:
 
 ```bash
-precise-record hey-computer.net -s
+precise-record hey-computer.net -s hey-computer/not-wake-word
 ```
 
 Now you can say words similar to your wake word and everytime the model activates,
