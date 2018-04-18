@@ -17,7 +17,7 @@ Here's a summary of all the executables:
  - `precise-collect` - Record audio samples for use with Precise
  - `precise-convert` - Convert wake-word model from Keras to TensorFlow
  - `precise-eval` - Evaluate a list of models on a dataset
- - `precise-record` - Run a model on microphone audio input
+ - `precise-listen` - Run a model on microphone audio input
  - `precise-stream` - Run a model on raw audio data
  - `precise-test` - Test a model against a dataset
  - `precise-train` - Train a new model on a dataset
@@ -34,7 +34,7 @@ The rough process for training a model is as follows:
 2. `precise-train` - Initial training
 3. `precise-train-incremental` - Reduce false activations
 4. `precise-test` - Statistics on dataset accuracy
-5. `precise-record` - Real world test with your microphone
+5. `precise-listen` - Real world test with your microphone
 6. `precise-convert` - Convert .net to .pb
 
 ### Recording Samples
@@ -104,10 +104,10 @@ Epoch 60/60
 
 ### Demoing the Model
 
-Now, we can run this model against live microphone input using `precise-record`. It will listen to the microphone and keep outputting either `.` if it does not hear the wake word or `!` if it does hear it.
+Now, we can run this model against live microphone input using `precise-listen`. It will listen to the microphone and keep outputting either `.` if it does not hear the wake word or `!` if it does hear it.
 
 ```bash
-$ precise-record hey-computer.net
+$ precise-listen hey-computer.net
 Using TensorFlow backend.
 2018-02-23 12:46:22.622717: I tensorflow/core/platform/cpu_feature_guard.cc:137] Your CPU supports instructions that this TensorFlow binary was not compiled to use: SSE4.1 SSE4.2 AVX AVX2 FMA
 ALSA lib pcm_dmix.c:1099:(snd_pcm_dmix_open) unable to open slave
@@ -130,10 +130,10 @@ filled with everyday noise.
 
 #### Method 1
 
-To record your own false activations, launch `precise-record` in save mode:
+To record your own false activations, launch `precise-listen` in save mode:
 
 ```bash
-precise-record hey-computer.net -s hey-computer/not-wake-word
+precise-listen hey-computer.net -s hey-computer/not-wake-word
 ```
 
 Now you can say words similar to your wake word and everytime the model activates,
@@ -148,7 +148,7 @@ precise-train hey-computer.net hey-computer/ -e 600
 ```
 
 You can stop training with `ctrl+c` once the accuracy (`acc`) gets close to 1.0.
-Now, you can repeat the process, running `precise-record` again. You should notice
+Now, you can repeat the process, running `precise-listen` again. You should notice
 the model learned not to activate on what it had failed on before.
 
 #### Method 2
@@ -204,7 +204,7 @@ precise-test hey-computer.net hey-computer/
 And, we can test it again through the microphone with:
 
 ```bash
-precise-record hey-computer.net
+precise-listen hey-computer.net
 ```
 
 Finally, if there are still too many false activations we can add more audio to
