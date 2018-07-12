@@ -179,7 +179,7 @@ script:
 SOURCE_DIR=data/random/mp3
 DEST_DIR=data/random
 
-for i in $SOURCE_DIR/*.mp3; do echo "Converting $i..."; fn=${i##*/}; ffmpeg "$i" -acodec pcm_s16le -ar 16000 -ac 1 "$DEST_DIR/${fn%.*}"; done
+for i in $SOURCE_DIR/*.mp3; do echo "Converting $i..."; fn=${i##*/}; ffmpeg -i "$i" -acodec pcm_s16le -ar 16000 -ac 1 "$DEST_DIR/${fn%.*}"; done
 ```
 
 Here, you can see it runs `ffmpeg input.mp3 -acodec pcm_s16le -ar 16000 -ac 1 output.wav` on
