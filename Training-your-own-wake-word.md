@@ -167,7 +167,7 @@ cd data/random
 wget http://downloads.tuxfamily.org/pdsounds/pdsounds_march2009.7z
 # Install p7zip
 7z x pdsounds_march2009.7z
-cd ..
+cd ../..
 ```
 
 After downloading a set of sounds, they probably won't be in the right format. They need
