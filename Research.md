@@ -42,7 +42,9 @@ The DCT of the filterbanks is taken to make the structure of each spectrum band 
 
 ## To Scale
 
-![mini-frames](https://images2.imgbox.com/4a/a5/UhxRT3vg_o.png)
-
+![chopped-frames](https://images2.imgbox.com/4a/a5/UhxRT3vg_o.png)
+![chopped-power-spectrum](https://images2.imgbox.com/11/83/4IG0DXZT_o.png)
+![filterbanked-spectrum](https://images2.imgbox.com/fe/0a/MdMK3s2E_o.png)
+![mfccs](https://images2.imgbox.com/ba/70/gWhkMn4K_o.png)
 
 [Click here](https://gist.github.com/MatthewScholefield/c9acfb01e917f30fd1f56f93f2877aa5) to see the real size of audio at each step.
