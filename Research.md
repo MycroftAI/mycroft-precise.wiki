@@ -7,12 +7,14 @@ An overview of the various stages the audio goes through before being fed into t
 ### Audio
 
 <sub>`(24000)`</sub>
+<sub>`(time)`</sub>
 
 The last 1.5 seconds of audio is captured through the microphone at 16000 samples per second represented in 16 bit integers.
 
 ### Frames
 
 <sub>`(29, 1600)`</sub>
+<sub>`(time, frame)`</sub>
 
 ![frames](https://images2.imgbox.com/30/40/Atkvxohp_o.png)
 
@@ -21,12 +23,14 @@ The audio is split up into 0.1 second chunks, moving right by 0.05 seconds.
 ### Power Spectrum
 
 <sub>`(29, 257)`</sub>
+<sub>`(time, frequency)`</sub>
 
 ![power-spectrum](https://images2.imgbox.com/7b/5b/kw4U0tnA_o.png)
 
 ### Filterbanks
 
 <sub>`(29, 13)`</sub>
+<sub>`(time, filter)`</sub>
 
 ![filtered-spectrum](https://images2.imgbox.com/2c/11/EU8xfgLS_o.png)
 
@@ -35,6 +39,7 @@ The frequencies near [13 spots chosen on the mel scale](https://images2.imgbox.c
 ### MFCCs
 
 <sub>`(29, 13)`</sub>
+<sub>`(time, mfcc)`</sub>
 
 ![mfccs](https://images2.imgbox.com/55/06/IFkilmxh_o.png)
 
