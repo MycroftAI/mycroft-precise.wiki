@@ -56,6 +56,88 @@ The DCT of the filterbanks is taken to make the structure of each spectrum band 
 
 # Architecture
 
+## MFCC Input
+### GRU
+
+#### Model
+```python
+model = Sequential()
+model.add(GRU(
+    params.recurrent_units, activation='linear',
+    input_shape=(pr.n_features, pr.feature_size), dropout=params.dropout, name='net'
+))
+model.add(Dense(1, activation='sigmoid'))
+```
+
+#### Training
+```bash
+$ precise-train mfccs-gru.net path/to/data -e 21 -b 64 -s 0.1 -sb -mm val_acc -em
+$ precise-train mfccs-gru.net path/to/data -e 100 -b 2048 -s 0.1 -sb -mm val_acc -em
+Epoch 121/121
+77500/77500 [==============================] - 7s 86us/step - loss: 0.0315 - acc: 0.9265 - false_pos: 0.0097 - false_neg: 0.1226 - val_loss: 0.0305 - val_acc: 0.9587 - val_false_pos: 0.0178 - val_false_neg: 0.0626
+```
+
+#### Accuracy
+```
+=== Summary ===
+20015 out of 20807
+96.19 %
+
+2.2 % false positives
+5.25 % false negatives
+```
+
+#### False Positives
+```
+=== Total ===
+Hours: 56.76
+Activations / Day: 56.66
+Activated Chunks / Day: 117.97
+Average Activation (*100): 0.51
+```
+
+### 2xGRU
+#### Model
+```
+model = Sequential()
+model.add(GRU(
+    params.recurrent_units, activation='tanh',
+    input_shape=(pr.n_features, pr.feature_size), dropout=params.dropout, name='net',
+    return_sequences=True
+))
+model.add(GRU(
+    params.recurrent_units, activation='linear', dropout=params.dropout,
+))
+model.add(Dense(1, activation='sigmoid'))
+```
+
+#### Training
+```
+$ precise-train mfccs-2xgru.net path/to/data -e 21 -b 64 -s 0.1 -sb -mm val_acc -em
+$ precise-train mfccs-2xgru.net path/to/data -e 100 -b 2048 -s 0.1 -sb -mm val_acc -em
+Epoch 121/121
+77500/77500 [==============================] - 6s 73us/step - loss: 0.0272 - acc: 0.9372 - false_pos: 0.0088 - false_neg: 0.1042 - val_loss: 0.0263 - val_acc: 0.9657 - val_false_pos: 0.0123 - val_false_neg: 0.0541
+```
+
+#### Accuracy
+```
+=== Summary ===
+20152 out of 20807
+96.85 %
+
+1.83 % false positives
+4.33 % false negatives
+```
+
+#### False Positives
+```
+=== Total ===
+Hours: 56.76
+Activations / Day: 67.23
+Activated Chunks / Day: 201.69
+Average Activation (*100): 0.18
+```
+
 ## 2xMFCC Input
 ### GRU
 #### Model
@@ -102,10 +184,11 @@ Average Activation (*100): 0.40
 model = Sequential()
 model.add(GRU(
     params.recurrent_units, activation='tanh',
-    input_shape=(pr.n_features, pr.feature_size), dropout=params.dropout, name='net'
+    input_shape=(pr.n_features, pr.feature_size), dropout=params.dropout, name='net',
+    return_sequences=True
 ))
 model.add(GRU(
-    params.recurrent_units, activation='linear', dropout=params.dropout, name='net'
+    params.recurrent_units, activation='linear', dropout=params.dropout,
 ))
 model.add(Dense(1, activation='sigmoid'))
 ```
@@ -132,50 +215,9 @@ Epoch 121/121
 ```
 === Total ===
 Hours: 56.76
-Activations / Day: 62.58
-Activated Chunks / Day: 171.25
-Average Activation (*100): 0.40
-```
-
-## MFCC Input
-### GRU
-
-#### Model
-```python
-model = Sequential()
-model.add(GRU(
-    params.recurrent_units, activation='linear',
-    input_shape=(pr.n_features, pr.feature_size), dropout=params.dropout, name='net'
-))
-model.add(Dense(1, activation='sigmoid'))
-```
-
-#### Training
-```bash
-$ precise-train mfccs-gru.net path/to/data -e 21 -b 64 -s 0.1 -sb -mm val_acc -em
-$ precise-train mfccs-gru.net path/to/data -e 100 -b 2048 -s 0.1 -sb -mm val_acc -em
-Epoch 121/121
-77500/77500 [==============================] - 7s 86us/step - loss: 0.0315 - acc: 0.9265 - false_pos: 0.0097 - false_neg: 0.1226 - val_loss: 0.0305 - val_acc: 0.9587 - val_false_pos: 0.0178 - val_false_neg: 0.0626
-```
-
-#### Accuracy
-```
-=== Summary ===
-20015 out of 20807
-96.19 %
-
-2.2 % false positives
-5.25 % false negatives
-```
-
-#### False Positives
-
-```
-=== Total ===
-Hours: 56.76
-Activations / Day: 56.66
-Activated Chunks / Day: 117.97
-Average Activation (*100): 0.51
+Activations / Day: 67.23
+Activated Chunks / Day: 201.69
+Average Activation (*100): 0.18
 ```
 
 ## Mel Spectrogram Input
