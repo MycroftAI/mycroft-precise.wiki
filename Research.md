@@ -53,3 +53,144 @@ The DCT of the filterbanks is taken to make the structure of each spectrum band 
 ![mfccs](https://images2.imgbox.com/ba/70/gWhkMn4K_o.png)
 
 [Click here](https://gist.github.com/MatthewScholefield/c9acfb01e917f30fd1f56f93f2877aa5) to see the real size of audio at each step.
+
+# Architecture
+
+## 2xMFCC Input
+### GRU
+#### Model
+```python
+model = Sequential()
+model.add(GRU(
+    params.recurrent_units, activation='linear',
+    input_shape=(pr.n_features, pr.feature_size), dropout=params.dropout, name='net'
+))
+model.add(Dense(1, activation='sigmoid'))
+```
+
+## MFCC Input
+### GRU
+
+#### Model
+```python
+
+```
+
+#### Training
+```bash
+$ precise-train mfccs-gru.net path/to/data -e 21 -b 64 -s 0.1 -sb -mm val_acc -em
+$ precise-train mfccs-gru.net path/to/data -e 100 -b 2048 -s 0.1 -sb -mm val_acc -em
+Epoch 121/121
+77500/77500 [==============================] - 7s 86us/step - loss: 0.0315 - acc: 0.9265 - false_pos: 0.0097 - false_neg: 0.1226 - val_loss: 0.0305 - val_acc: 0.9587 - val_false_pos: 0.0178 - val_false_neg: 0.0626
+```
+
+#### Accuracy
+```
+=== Summary ===
+20015 out of 20807
+96.19 %
+
+2.2 % false positives
+5.25 % false negatives
+```
+
+#### False Positives
+
+```
+=== Total ===
+Hours: 56.76
+Activations / Day: 56.66
+Activated Chunks / Day: 117.97
+Average Activation (*100): 0.51
+```
+
+## Mel Spectrogram Input
+
+```
+pr = ListenerParams(
+    window_t=0.1, hop_t=0.05, buffer_t=1.5, sample_rate=16000,
+    sample_depth=2, n_mfcc=20, n_filt=20, n_fft=512, use_delta=False,
+    vectorizer=Vectorizer.mels
+)
+```
+
+### GRU
+
+#### Model
+```python
+model = Sequential()
+model.add(GRU(
+    params.recurrent_units, activation='linear',
+    input_shape=(pr.n_features, pr.feature_size), dropout=params.dropout, name='net'
+))
+model.add(Dense(1, activation='sigmoid'))
+```
+
+#### Training
+```bash
+$ precise-train mels-gru.net path/to/data -e 21 -b 64 -s 0.1 -sb -mm val_acc -em
+$ precise-train mels-gru.net path/to/data -e 100 -b 2048 -s 0.1 -sb -mm val_acc -em
+Epoch 121/121
+77500/77500 [==============================] - 2s 31us/step - loss: 0.0484 - acc: 0.8788 - false_pos: 0.0139 - false_neg: 0.2034 - val_loss: 0.0419 - val_acc: 0.9250 - val_false_pos: 0.0181 - val_false_neg: 0.1262
+```
+
+#### Accuracy
+```
+=== Summary ===
+19381 out of 20807
+93.15 %
+
+2.07 % false positives
+11.17 % false negatives
+```
+
+#### False Positives
+
+```
+=== Total ===
+Hours: 56.76
+Activations / Day: 114.59
+Activated Chunks / Day: 169.13
+Average Activation (*100): 0.70
+```
+
+### [TimeDistributed Conv1D [10, 3], MaxPool1D]
+
+#### Model
+```python
+model = Sequential()
+model.add(Reshape((pr.n_features, pr.feature_size, 1), input_shape=input_shape))
+model.add(TimeDistributed(Conv1D(10, 4, padding='same')))
+model.add(TimeDistributed(MaxPooling1D(4)))
+model.add(Reshape((pr.n_features, -1)))
+model.add(GRU(params.recurrent_units, activation='linear', dropout=params.dropout))
+model.add(Dense(1, activation='sigmoid'))
+```
+
+#### Training
+```bash
+$ precise-train mel-cnn1d.net path/to/data -e 100 -b 32 -s 0.1 -sb -mm val_acc -em
+Epoch 33/100
+77500/77500 [==============================] - 38s 493us/step - loss: 0.0386 - acc: 0.9143 - false_pos: 0.0139 - false_neg: 0.1407 - val_loss: 0.0358 - val_acc: 0.9446 - val_false_pos: 0.0198 - val_false_neg: 0.0880
+```
+
+#### Accuracy
+```
+=== Summary ===
+19698 out of 20807
+94.67 %
+
+1.92 % false positives
+8.41 % false negatives
+```
+
+#### False Positives
+
+```
+=== Total ===
+Hours: 56.76
+Activations / Day: 112.47
+Activated Chunks / Day: 206.77
+Average Activation (*100): 1.35
+```
+
