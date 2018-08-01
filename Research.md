@@ -77,12 +77,77 @@ Epoch 121/121
 77500/77500 [==============================] - 14s 174us/step - loss: 0.0288 - acc: 0.9364 - false_pos: 0.0096 - false_neg: 0.1052 - val_loss: 0.0259 - val_acc: 0.9601 - val_false_pos: 0.0119 - val_false_neg: 0.0651
 ```
 
+#### Accuracy
+```
+=== Summary ===
+20100 out of 20807
+96.6 %
+
+2.0 % false positives
+4.66 % false negatives
+```
+
+#### False Positives
+```
+=== Total ===
+Hours: 56.76
+Activations / Day: 62.58
+Activated Chunks / Day: 171.25
+Average Activation (*100): 0.40
+```
+
+### 2xGRU
+#### Model
+```
+model = Sequential()
+model.add(GRU(
+    params.recurrent_units, activation='tanh',
+    input_shape=(pr.n_features, pr.feature_size), dropout=params.dropout, name='net'
+))
+model.add(GRU(
+    params.recurrent_units, activation='linear', dropout=params.dropout, name='net'
+))
+model.add(Dense(1, activation='sigmoid'))
+```
+
+#### Training
+```
+$ precise-train 2xmfccs-2xgru.net path/to/data -e 21 -b 64 -s 0.1 -sb -mm val_acc -em
+$ precise-train 2xmfccs-2xgru.net path/to/data -e 100 -b 2048 -s 0.1 -sb -mm val_acc -em
+Epoch 121/121
+77500/77500 [==============================] - 9s 121us/step - loss: 0.0228 - acc: 0.9481 - false_pos: 0.0073 - false_neg: 0.0862 - val_loss: 0.0226 - val_acc: 0.9709 - val_false_pos: 0.0131 - val_false_neg: 0.0435
+```
+
+#### Accuracy
+```
+=== Summary ===
+20269 out of 20807
+97.41 %
+
+1.87 % false positives
+3.24 % false negatives
+```
+
+#### False Positives
+```
+=== Total ===
+Hours: 56.76
+Activations / Day: 62.58
+Activated Chunks / Day: 171.25
+Average Activation (*100): 0.40
+```
+
 ## MFCC Input
 ### GRU
 
 #### Model
 ```python
-
+model = Sequential()
+model.add(GRU(
+    params.recurrent_units, activation='linear',
+    input_shape=(pr.n_features, pr.feature_size), dropout=params.dropout, name='net'
+))
+model.add(Dense(1, activation='sigmoid'))
 ```
 
 #### Training
