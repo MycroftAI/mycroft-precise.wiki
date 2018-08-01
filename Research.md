@@ -68,6 +68,15 @@ model.add(GRU(
 model.add(Dense(1, activation='sigmoid'))
 ```
 
+#### Training
+
+```bash
+$ precise-train 2xmfccs-gru.net path/to/data -e 21 -b 64 -s 0.1 -sb -mm val_acc -em
+$ precise-train 2xmfccs-gru.net path/to/data -e 100 -b 2048 -s 0.1 -sb -mm val_acc -em
+Epoch 121/121
+77500/77500 [==============================] - 14s 174us/step - loss: 0.0288 - acc: 0.9364 - false_pos: 0.0096 - false_neg: 0.1052 - val_loss: 0.0259 - val_acc: 0.9601 - val_false_pos: 0.0119 - val_false_neg: 0.0651
+```
+
 ## MFCC Input
 ### GRU
 
