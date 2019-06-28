@@ -59,6 +59,11 @@ Saved as hey-computer.00.wav
 Press space to record (esc to exit)...
 ```
 
+Audio files from `precise-collect` will be WAV files in little-endian, 16 bit, mono, 16000hz PCM format.  FFMpeg calls this “pcm_s16le”. If you are collecting samples using another program they must be converted to the appropriate format using an ffmpeg command:  
+```
+$ ffmpeg input.mp3 -acodec pcm_s16le -ar 16000 -ac 1 output.wav
+```
+
 Now, place most of these files under `hey-computer/wake-word/` and the rest
 under `hey-computer/test/wake-word`:
 
