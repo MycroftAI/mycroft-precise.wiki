@@ -140,6 +140,7 @@ To record your own false activations, launch `precise-listen` in save mode:
 ```bash
 precise-listen hey-computer.net -s hey-computer/not-wake-word
 ```
+this command does now work anymore
 
 Now you can say words similar to your wake word and everytime the model activates,
 it will save that recording into the `hey-computer/not-wake-word` folder. Just make
