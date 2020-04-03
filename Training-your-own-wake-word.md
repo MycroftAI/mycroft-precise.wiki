@@ -18,7 +18,7 @@ Here's a summary of all the executables:
  - `precise-convert` - Convert wake-word model from Keras to TensorFlow
  - `precise-eval` - Evaluate a list of models on a dataset
  - `precise-listen` - Run a model on microphone audio input
- - `precise-stream` - Run a model on raw audio data
+ - `precise-engine` - Run a model on raw audio data from stdin
  - `precise-test` - Test a model against a dataset
  - `precise-train` - Train a new model on a dataset
  - `precise-train-incremental` - Train a model to inhibit activation by
