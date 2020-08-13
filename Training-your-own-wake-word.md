@@ -193,7 +193,7 @@ all the mp3 files, placing the results in `data/random`. Now we are ready to red
 activations. Begin the process with the command:
 
 ```bash
-precise-train-incremental hey-computer.net hey-computer/
+precise-train-incremental hey-computer.net hey-computer/ -r data/random/
 ```
 
 Now you will see it run through all the wav files in `data/random`, picking out clips where
