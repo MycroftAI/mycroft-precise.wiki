@@ -109,7 +109,7 @@ Epoch 60/60
 
 ### Demoing the Model
 
-Now, we can run this model against live microphone input using `precise-listen`. It will listen to the microphone and keep outputting either `.` if it does not hear the wake word or `!` if it does hear it.
+Now, we can run this model against live microphone input using `precise-listen`. It will listen to the microphone and keep outputting either `.` if it does not hear the wake word or `X` if it does hear it.
 
 ```bash
 $ precise-listen hey-computer.net
@@ -118,7 +118,22 @@ Using TensorFlow backend.
 ALSA lib pcm_dmix.c:1099:(snd_pcm_dmix_open) unable to open slave
 ALSA lib pcm_route.c:867:(find_matching_chmap) Found no matching channel map
 ALSA lib pcm_dmix.c:1099:(snd_pcm_dmix_open) unable to open slave
-!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+XXX-----------------------------------------------------------------------------
+XXXXXXXX------------------------------------------------------------------------
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXx---------------------------------------
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXxxxx------------------------------------
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXxxxxxxxxx-------------------------------
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXxxxxxxxxxxxxxxxxxxx---------------------
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXxxxxxxxxxxxxxxxxxxxxx-------------------
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXxxxxxxxxxxxxxxxxxxxxxxx-----------------
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXxxxxxxxxxxxxxxxxxxxxxxxxx---------------
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXxx--------------------------------------
+XXXXXXXXXXXXX-------------------------------------------------------------------
+XX------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 ```
 
 As you can see, the model has simply learned to activate to every noise,
@@ -138,9 +153,8 @@ filled with everyday noise.
 To record your own false activations, launch `precise-listen` in save mode:
 
 ```bash
-precise-listen hey-computer.net -s hey-computer/not-wake-word
+precise-listen hey-computer.net -d hey-computer/not-wake-word
 ```
-this command does now work anymore
 
 Now you can say words similar to your wake word and everytime the model activates,
 it will save that recording into the `hey-computer/not-wake-word` folder. Just make
