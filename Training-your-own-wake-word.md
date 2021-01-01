@@ -109,7 +109,7 @@ Epoch 60/60
 
 ### Demoing the Model
 
-Now, we can run this model against live microphone input using `precise-listen`. It will listen to the microphone and keep outputting either `.` if it does not hear the wake word or `X` if it does hear it.
+Now, we can run this model against live microphone input using `precise-listen`. It will listen to the microphone and output confidence bars. Each line represents one measurement: the more Xs there are, the more confident that the model believes that the wake word was uttered. Any Xs over the threshold are denoted with a lowercase x.
 
 ```bash
 $ precise-listen hey-computer.net
