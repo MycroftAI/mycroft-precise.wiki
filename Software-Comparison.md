@@ -7,7 +7,7 @@ Here's a comparison of similar hotword detection technologies:
 | - | ----------- | -------- | --------- | ------------- | -------------- | ------ |
 | **Precise** | ![Yes][yes] | ![Yes][yes] | Python | [Open Source Script][precise-train] | Permitted | [MycroftAI/mycroft-precise][precise-github] |
 | **Snowboy** | ![No][no] | ![Yes][yes] | Node, Java, Python, GO, Perl, iOS, Android | [Web API][snowboy-train] | [License Fee][snowboy-license] | [Kitt-AI/snowboy][snowboy-github] |
-| **Porcupine** | ![No][no] | ![Yes][yes] | C, Python, Android | [Closed Binary][porcupine-train] | [License Fee][porcupine-license] | [Picovoice/Porcupine][porcupine-github] |
+| **Porcupine** | ![No][no] | ![Yes][yes] | C, Python, Android, .NET, Java, Go, Unity, Flutter, React Native, iOS, Web, NodeJS, Rust | [Closed Binary][porcupine-train] | [License Fee][porcupine-license] | [Picovoice/Porcupine][porcupine-github] |
 | **PocketSphinx** | ![Yes][yes] | ![No][no] | Almost all | [Open Source Script][pocketsphinx-train] | Permitted                                                                                                   | [cmusphinx/pocketsphinx][pocketsphinx-github] |
 
 [//]: # "============================= Table End ==================================="
